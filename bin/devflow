@@ -1,0 +1,3 @@
+#!/bin/sh
+# Entry point on the PATH: ~/.local/bin/devflow links here.
+exec python3 "$(dirname "$(readlink -f "$0")")/../scripts/devflow" "$@"

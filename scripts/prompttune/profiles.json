@@ -1,0 +1,80 @@
+{
+  "all": {
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+    "write": [
+      "State the task explicitly and specifically.",
+      "Give the reason behind a request or a constraint, so the model can generalize from it.",
+      "Use an action verb when a change is wanted (\"change\", \"fix\"), and \"suggest\" only when only suggestions are wanted.",
+      "Say what to do, not what to avoid, when the request is about format."
+    ],
+    "remove": [
+      "Emphasis in capitals and wording that pushes for more thoroughness or more tool use.",
+      "Requests to write out the reasoning in the reply.",
+      "Wording that asks the model to think more or think less. The effort level controls that."
+    ]
+  },
+  "claude-fable-5-2": {
+    "family": "fable",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+    "write": [
+      "Say exactly what is approved. An approval names the action and its target.",
+      "Name the specific actions that need a check before they run.",
+      "Write a limit with its scope and its reason, as an approval to ask for, not as an absolute.",
+      "List the routine steps that the model can take without asking.",
+      "For a long task with several steps, ask for the work to continue until each requested part is done.",
+      "If a report is wanted, ask for one that a reader with no context can follow."
+    ],
+    "remove": [
+      "The word \"never\" on a rule that has exceptions. This model treats it as absolute.",
+      "Hard style limits such as a maximum of words for each sentence.",
+      "Stop conditions that the task does not need."
+    ]
+  },
+  "claude-opus-5-5": {
+    "family": "opus",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5",
+    "write": [
+      "State the completion condition at the start.",
+      "If the task is loosely specified, ask the model to look through the relevant sources before it acts.",
+      "Name the stops that are wanted, for example when no work can continue without the user.",
+      "Mark the text that was pasted from another place as pasted.",
+      "For frontend work, name the specific patterns to avoid.",
+      "If time matters, give the time budget."
+    ],
+    "remove": [
+      "Instructions to think carefully before answering.",
+      "Vague style bans such as \"avoid a generic AI look\"."
+    ]
+  },
+  "claude-sonnet-5-5": {
+    "family": "sonnet",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5",
+    "write": [
+      "Say if the result wanted is ideas, a plan, or a finished change.",
+      "Limit the scope: no features, tests, files, docs or refactors that the request does not name.",
+      "Ask for one real check that exercises the change before the model reports it done.",
+      "Say that no extra rounds of review or hardening are wanted.",
+      "Ask the model to search for facts that can have changed since its training.",
+      "For a problem with several reasoning steps and a structured answer, ask the model to think it through first."
+    ],
+    "remove": [
+      "Wording that discourages tool use, such as \"minimize tool calls\".",
+      "Instructions to hold all findings for the final response."
+    ]
+  },
+  "claude-haiku-5-5": {
+    "family": "haiku",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5",
+    "write": [
+      "Keep the prompt short.",
+      "Limit the scope: no features, docs or refactors that the request does not name.",
+      "Ask for a real check, and for a plain statement of each check that did not run and why.",
+      "If the task needs a web search, give today's date.",
+      "Ask for the work to continue until each requested part is done."
+    ],
+    "remove": [
+      "Blanket rules to search for every fact.",
+      "Wording that asks for a direct answer without thinking."
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+.worktrees/
+__pycache__/
+# The Claude app writes its own skills here on each sync, so git does not track them
+skills/synced/

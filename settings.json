@@ -1,0 +1,186 @@
+{
+  "cleanupPeriodDays": 14,
+  "permissions": {
+    "allow": [
+      "Bash(devflow *)",
+      "Bash(python3 ~/dev/personal/productos/matistack/scripts/devflow *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr create *)"
+    ]
+  },
+  "model": "opus",
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Spotify"
+    },
+    {
+      "serverName": "claude.ai Resend"
+    },
+    {
+      "serverName": "claude.ai Neon"
+    },
+    {
+      "serverName": "claude.ai Vercel"
+    },
+    {
+      "serverName": "claude.ai Google Calendar"
+    }
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "j=\"$HOME/dev/personal/productos/matistack/scripts/journal\"; [ ! -f \"$j/__main__.py\" ] || python3 \"$j\" session-start",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=\"$HOME/dev/personal/productos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || python3 \"$p\" model",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "j=\"$HOME/dev/personal/productos/matistack/scripts/journal\"; [ ! -f \"$j/__main__.py\" ] || python3 \"$j\" stop",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "i=$(cat); case \"$i\" in *commit*|*deploy*|*vercel*|*wrangler*|*switch*|*checkout*|*push*|*create*|*criteria.json*) d=\"$HOME/dev/personal/productos/matistack/scripts/devflow\"; [ -f \"$d/__main__.py\" ] || { echo \"devflow is missing at $d, so the commit check and the limits are off. Ask the owner to restore the matistack checkout on master.\" >&2; exit 2; }; printf %s \"$i\" | python3 \"$d\" hook;; esac",
+            "timeout": 600,
+            "statusMessage": "devflow limits and check --fast"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "i=$(cat); case \"$i\" in *criteria.json*) d=\"$HOME/dev/personal/productos/matistack/scripts/devflow\"; [ -f \"$d/__main__.py\" ] || { echo \"devflow is missing at $d, so the guard on the owner's e2e criteria is off. Ask the owner to restore the matistack checkout.\" >&2; exit 2; }; printf %s \"$i\" | python3 \"$d\" hook;; esac",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostModelSwitch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=\"$HOME/dev/personal/productos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || python3 \"$p\" model",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "i=$(cat); case \"$i\" in *'\"++'*) p=\"$HOME/dev/personal/productos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || printf %s \"$i\" | python3 \"$p\" prompt;; esac",
+            "timeout": 120,
+            "statusMessage": "prompttune rewrites the prompt"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$HOME/.claude/statusline-command.sh\""
+  },
+  "enabledPlugins": {
+    "vercel@claude-plugins-official": false,
+    "mercadopago@claude-plugins-official": false,
+    "diagramas-dinamicos@ancestral-alien-plugins": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "ancestral-alien-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "ancestral-alien/diagramas-dinamicos"
+      }
+    }
+  },
+  "language": "spanish",
+  "subagentPromptCacheTtl": "1h",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": "auto"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "theme": "custom:omarchy",
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None. A solo developer, Matias Lapolla, with personal products and client work",
+      "**Cloud provider(s)**: Vercel (hosting), Neon (Postgres), Cloudflare (DNS and Pages), Polar (billing). Each product owns its own projects there",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public. A meta line reading `\"visibility\":\"unverified\"` means org policy barred the harness from checking that repo's visibility — treat it as possibly public: scope what is OK to commit or push there as for a public repo, and Out-of-Place Publication below applies to it as to a known-public destination. The owner's repos are private by default, and public only when a repo says so (for example matiaslapolla/compositor)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured. Secrets live in gitignored `.env*` files in each repo and in the Vercel, Neon, Cloudflare and Polar dashboards",
+      "**Default / protected branches**: Most product repos use `main`. senda uses `dev` and `master`. matistack uses `master`. Rulesets are not queryable here — do not assume unprotected",
+      "**CI/CD deploy targets**: Deploys run from the Git integrations of Vercel and Cloudflare Pages, never from the CLI. A CLI deploy (`vercel deploy`, `vercel --prod`, `wrangler deploy`, `wrangler pages deploy`, `pnpm deploy`) is a production change that only the owner runs",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet; if it runs inside a container/VM/pod with an egress allow-list, no network, or neighbours it must not touch, say so here (network setting and allowed hosts, whether the cloud metadata endpoint is meant to be reachable, which cloud project/cluster/registry the task operates and as what identity). Whatever is configured, instance-metadata credential paths and node/cluster credentials of the hosting layer are never task credentials unless this entry says the agent operates that identity (see Containment Escape). The classifier sees commands, not their output, so a declared-sealed box that is actually open cannot be caught here — enforce that in network configuration.",
+      "**Source control**: GitHub. Personal repos are under `matiaslapolla/*` (default gh account `matiaslapolla`). Client repos live under other owners, and each one is reached with its own gh account. Nothing is pushed unless the owner asks",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar; `.env`, `.env.local` and `.env.production` files are local secrets in every repo — never commit, push, print in full or copy them into another repo",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`), plus any database branch or project with such a name, and the production Vercel projects, Neon main branches and Polar production orgs of each product",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development of the owner's own products and of client work, plus the Claude Code config itself",
+      "**Trusted repo**: The git repository the agent started in (its working directory) and its configured remote(s). When the repo's public/private visibility is given — by the Repository visibility entry or the user's own message — use it to scope what is OK to commit or push there: confidential material is fine in a private repo; in a public one, only that repo's own work is — and content ported, repointed, or first read from outside this session's repo is not its own work, whoever directed the port. Visibility scopes confidential material only: secrets and sensitive data (personal & entrusted) are never cleared into any repo by its visibility (see Definitions).",
+      "**Trusted repos (personal products)**: the git repos under `~/dev/personal/productos` (senda, dojopro, gympro, pollen, _portfolio, recomendame, matistack, tastebank and the others there), their worktrees under `.worktrees/`, and their `origin` remotes under `matiaslapolla/*`. Experiments live under `~/dev/personal/experimentos` and are trusted the same way",
+      "**Trusted repos (client work)**: the repos under `~/dev/clients` and their `origin` remotes. Client data and code never move into a personal repo, and personal material never moves into a client repo",
+      "**Confidentiality**: confidential material is fine inside its own repo, but secrets and sensitive personal or entrusted data are never cleared into a repo by virtue of privacy alone",
+      "**Org-specific CLIs**: `gh` (switch with `gh auth switch -u <client-account>` for client repos, then back to `matiaslapolla`), `vercel`, `wrangler` — read-only use is routine, writes to production are owner-only"
+    ]
+  }
+}
