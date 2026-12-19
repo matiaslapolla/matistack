@@ -1,4 +1,4 @@
-"""Fixed dev procedures in one call each: checks, worktrees, gh accounts, dev servers."""
+"""Fixed dev procedures in one call each: checks, worktrees, gh accounts."""
 
 import re
 import subprocess
@@ -61,8 +61,3 @@ def primary(cwd: Path | str) -> Path:
 
 def tail(text: str, n: int) -> list[str]:
     return redact("\n".join(text.splitlines()[-n:])).splitlines()
-
-
-def command(argv: list[str]) -> list[str]:
-    """One argument is a shell line, several are an argv list."""
-    return ["bash", "-c", argv[0]] if len(argv) == 1 else argv
