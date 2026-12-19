@@ -10,7 +10,20 @@ from . import E2E_CRITERIA
 
 ALLOW, HOOK_ERROR, BLOCK = 0, 1, 2
 ASK = "ask"  # a limit action, never an exit code: the CLI prints the ask decision and exits 0
-_WORDS = ("commit", "deploy", "vercel", "wrangler", "switch", "checkout", "push", "create")
+_WORDS = (
+    "commit",
+    "deploy",
+    "vercel",
+    "wrangler",
+    "switch",
+    "checkout",
+    "push",
+    "create",
+    "reset",
+    "clean",
+    "restore",
+    "branch",
+)
 _FILE_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 _CRITERIA_ASK = (
     "verification/criteria.json holds the owner's e2e thresholds, and only the owner sets them. "
@@ -79,6 +92,7 @@ _BRANCH = (
     "Use `devflow wt new <slug>` and work in `.worktrees/<slug>`."
 )
 _PUSH = "`git push` publishes commits. The owner confirms each push."
+_DISCARD = "`git {0}` deletes work that git cannot restore. The owner confirms each one."
 _PULL_REQUEST = "`gh pr create` opens a pull request. The owner confirms each one."
 _SCRIPT = "`{0}` runs a package script named deploy. The owner confirms it."
 _SUBSTITUTION = re.compile(r"\$\(([^()]*)\)|(?<!\\)`([^`]*?)(?<!\\)`")
@@ -87,6 +101,9 @@ _FALLBACK_DEPLOY = re.compile(
     r"\b(?:vercel\b[^;&|\n]*?\s(?:deploy|redeploy|promote|rollback|--prod)\b|wrangler\b[^;&|\n]*?\s(?:deploy|publish|rollback)\b)"
 )
 _FALLBACK_PUSH = re.compile(r"\bgit\b[^;&|\n]*?\spush\b")
+_FALLBACK_DISCARD = re.compile(
+    r"\bgit\b[^;&|\n]*?\s(reset\s[^;&|\n]*--hard|clean\s[^;&|\n]*-[a-zA-Z]*f|branch\s[^;&|\n]*-D|(?:checkout|restore)\s[^;&|\n]*?\s\.(?:\s|$))"
+)
 _FALLBACK_BRANCH = re.compile(r"\bgit\b[^;&|\n]*?\s(switch|checkout)\b")
 _FALLBACK_PULL_REQUEST = re.compile(r"\bgh(?:-org)?\b[^;&|\n]*?\spr\b[^;&|\n]*?\screate\b")
 _PUNCT = ";&|()<>\n"
@@ -308,6 +325,21 @@ def _switches_branch(d: Path, rest: list[str]) -> bool:
     )
 
 
+def _discards(rest: list[str]) -> str | None:
+    """The label of a git command that deletes work without a commit or a branch that is not merged, or None."""
+    verb, args = rest[0], rest[1:]
+    short = "".join(a[1:] for a in args if a.startswith("-") and not a.startswith("--"))
+    if verb == "reset" and "--hard" in args:
+        return "reset --hard"
+    if verb == "clean" and ("f" in short or "--force" in args) and "n" not in short and "--dry-run" not in args:
+        return "clean -f"
+    if verb == "branch" and ("D" in short or ("--force" in args and ("--delete" in args or "d" in short))):
+        return "branch -D"
+    if verb in ("checkout", "restore") and "." in args and "--staged" not in args:
+        return f"{verb} ."
+    return None
+
+
 def _in_checkout(d: Path, checkout: Path) -> bool:
     from . import DevflowError, toplevel
 
@@ -364,6 +396,9 @@ def limits(command: str, cwd: Path, protected: Path | None, depth: int = 0) -> l
                 found.append((BLOCK, _BRANCH.format(rest[0], protected)))
             if rest[0] == "push":
                 found.append((ASK, _PUSH))
+            discard = _discards(rest)
+            if discard:
+                found.append((ASK, _DISCARD.format(discard)))
         if _pull_request(seg):
             found.append((ASK, _PULL_REQUEST))
         if depth < 3:
@@ -385,6 +420,9 @@ def _fallback_limits(text: str, cwd: Path, protected: Path | None) -> list[tuple
         found.append((BLOCK, _BRANCH.format(branch.group(1), protected)))
     if _FALLBACK_PUSH.search(text):
         found.append((ASK, _PUSH))
+    discard = _FALLBACK_DISCARD.search(text)
+    if discard:
+        found.append((ASK, _DISCARD.format(discard.group(1))))
     if _FALLBACK_PULL_REQUEST.search(text):
         found.append((ASK, _PULL_REQUEST))
     return found

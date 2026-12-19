@@ -3,7 +3,7 @@
   "permissions": {
     "allow": [
       "Bash(devflow *)",
-      "Bash(python3 ~/dev/personal/productos/matistack/scripts/devflow *)"
+      "Bash(python3 ~/dev/personal/repos/matistack/scripts/devflow *)"
     ],
     "ask": [
       "Bash(git push *)",
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "j=\"$HOME/dev/personal/productos/matistack/scripts/journal\"; [ ! -f \"$j/__main__.py\" ] || python3 \"$j\" session-start",
+            "command": "j=\"$HOME/dev/personal/repos/matistack/scripts/journal\"; [ ! -f \"$j/__main__.py\" ] || python3 \"$j\" session-start",
             "timeout": 15
           }
         ]
@@ -44,7 +44,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "p=\"$HOME/dev/personal/productos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || python3 \"$p\" model",
+            "command": "p=\"$HOME/dev/personal/repos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || python3 \"$p\" model",
             "timeout": 10
           }
         ]
@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "j=\"$HOME/dev/personal/productos/matistack/scripts/journal\"; [ ! -f \"$j/__main__.py\" ] || python3 \"$j\" stop",
+            "command": "j=\"$HOME/dev/personal/repos/matistack/scripts/journal\"; [ ! -f \"$j/__main__.py\" ] || python3 \"$j\" stop",
             "timeout": 15
           }
         ]
@@ -67,7 +67,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "i=$(cat); case \"$i\" in *commit*|*deploy*|*vercel*|*wrangler*|*switch*|*checkout*|*push*|*create*|*criteria.json*) d=\"$HOME/dev/personal/productos/matistack/scripts/devflow\"; [ -f \"$d/__main__.py\" ] || { echo \"devflow is missing at $d, so the commit check and the limits are off. Ask the owner to restore the matistack checkout on master.\" >&2; exit 2; }; printf %s \"$i\" | python3 \"$d\" hook;; esac",
+            "command": "i=$(cat); case \"$i\" in *commit*|*deploy*|*vercel*|*wrangler*|*switch*|*checkout*|*push*|*create*|*reset*|*clean*|*restore*|*branch*|*criteria.json*) d=\"$HOME/dev/personal/repos/matistack/scripts/devflow\"; [ -f \"$d/__main__.py\" ] || { echo \"devflow is missing at $d, so the commit check and the limits are off. Ask the owner to restore the matistack checkout on master.\" >&2; exit 2; }; printf %s \"$i\" | python3 \"$d\" hook;; esac",
             "timeout": 600,
             "statusMessage": "devflow limits and check --fast"
           }
@@ -78,7 +78,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "i=$(cat); case \"$i\" in *criteria.json*) d=\"$HOME/dev/personal/productos/matistack/scripts/devflow\"; [ -f \"$d/__main__.py\" ] || { echo \"devflow is missing at $d, so the guard on the owner's e2e criteria is off. Ask the owner to restore the matistack checkout.\" >&2; exit 2; }; printf %s \"$i\" | python3 \"$d\" hook;; esac",
+            "command": "i=$(cat); case \"$i\" in *criteria.json*) d=\"$HOME/dev/personal/repos/matistack/scripts/devflow\"; [ -f \"$d/__main__.py\" ] || { echo \"devflow is missing at $d, so the guard on the owner's e2e criteria is off. Ask the owner to restore the matistack checkout.\" >&2; exit 2; }; printf %s \"$i\" | python3 \"$d\" hook;; esac",
             "timeout": 15
           }
         ]
@@ -89,7 +89,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "p=\"$HOME/dev/personal/productos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || python3 \"$p\" model",
+            "command": "p=\"$HOME/dev/personal/repos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || python3 \"$p\" model",
             "timeout": 10
           }
         ]
@@ -100,7 +100,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "i=$(cat); case \"$i\" in *'\"++'*) p=\"$HOME/dev/personal/productos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || printf %s \"$i\" | python3 \"$p\" prompt;; esac",
+            "command": "i=$(cat); case \"$i\" in *'\"++'*) p=\"$HOME/dev/personal/repos/matistack/scripts/prompttune\"; [ ! -f \"$p/__main__.py\" ] || printf %s \"$i\" | python3 \"$p\" prompt;; esac",
             "timeout": 120,
             "statusMessage": "prompttune rewrites the prompt"
           }
@@ -140,7 +140,7 @@
       "effortLevel": "medium"
     },
     "claude-fable-5-2": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
   "tui": "fullscreen",

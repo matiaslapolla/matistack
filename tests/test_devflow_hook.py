@@ -247,6 +247,39 @@ class LimitTests(unittest.TestCase):
         ]:
             self.assertEqual(actions(c), [], c)
 
+    def test_git_commands_that_delete_work_ask(self):
+        for command in (
+            "git reset --hard",
+            "git reset --hard HEAD~1",
+            "git -C ../x reset --hard origin/main",
+            "git clean -fd",
+            "git clean -xdf",
+            "git clean --force",
+            "git branch -D feat",
+            "git branch --delete --force feat",
+            "git checkout .",
+            "git checkout -- .",
+            "git restore .",
+            "git stash && git restore --source HEAD~1 .",
+            "bash -c 'git reset --hard'",
+            "git reset --hard 'unclosed",
+        ):
+            self.assertEqual(actions(command), [ASK], command)
+        for command in (
+            "git reset HEAD~1",
+            "git reset --soft HEAD~1",
+            "git clean -n",
+            "git clean -nfd",
+            "git branch -d feat",
+            "git branch --list",
+            "git checkout .worktrees/x/file.py",
+            "git restore src/a.py",
+            "git restore --staged .",
+            "npm run clean",
+            "echo git reset --hard",
+        ):
+            self.assertEqual(actions(command), [], command)
+
     def test_unparseable_text_still_meets_the_limits(self):
         self.assertEqual(actions("vercel deploy 'unclosed"), [BLOCK])
         self.assertEqual(actions("git push 'unclosed"), [ASK])
@@ -282,12 +315,12 @@ class BranchLimitTests(unittest.TestCase):
             "git checkout -- a.txt",
             "git checkout a.txt",
             "git checkout other -- a.txt",
-            "git checkout .",
             "git status",
             "git checkout HEAD a.txt",
-            "git checkout HEAD .",
         ]:
             self.assertEqual(actions(c, self.repo, self.repo), [], c)
+        for c in ["git checkout .", "git checkout HEAD ."]:  # no branch change, but the files lose their edits
+            self.assertEqual(actions(c, self.repo, self.repo), [ASK], c)
         self.assertEqual(actions("git switch other", self.wt, self.repo), [])
         other = self.sb.repo(name="product")
         self.assertEqual(actions("git switch -c x", other, self.repo), [])
