@@ -113,18 +113,6 @@
         ]
       }
     ],
-    "Notification": [
-      {
-        "matcher": "permission_prompt|idle_prompt|agent_needs_input|elicitation_dialog",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "i=$(cat); notify-send -a 'Claude Code' -- \"Claude · $(printf %s \"$i\" | jq -r '.cwd | split(\"/\") | last')\" \"$(printf %s \"$i\" | jq -r '.message // \"Needs your attention\"')\"",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
     "PreCompact": [
       {
         "hooks": [
