@@ -1,6 +1,6 @@
 ---
 name: orchestrate-background-sessions
-description: "Run a multi-step task as a coordinator that starts one background Claude Code session (`claude --bg`) per unit of work, in place of subagents, so idle workers keep a 1-hour prompt cache instead of the 5-minute subagent cache. Use when the user asks for an orchestrating session, a coordinator, background sessions or threads, or a plan with several steps, issues or pull requests that would otherwise fan out to long-lived subagents. Not for quick one-shot exploration (a plain subagent is cheaper there)."
+description: "Run a multi-step task as a coordinator that starts one background Claude Code session (`claude --bg`) per unit of work, in place of subagents, so each worker has its own context window, worktree, model and effort, and survives the compaction of the coordinator. Use when the user asks for an orchestrating session, a coordinator, background sessions or threads, or a plan with several steps, issues or pull requests that would otherwise fan out to long-lived subagents. Not for quick one-shot exploration (a plain subagent is cheaper there)."
 ---
 
 # Orchestrate background sessions
@@ -9,7 +9,7 @@ Adapted from diegohaz's gist (ff1573a520292ca136aedd6991688e33) to the global co
 
 You are the coordinator. You do not do the units of work yourself. For each unit you start one background session, wait for its report, verify the result, integrate it, record it, and start the next unit.
 
-A background session replaces a subagent because it has its own context window and compaction, its own worktree, its own model and effort, a 1-hour prompt cache, and it survives the compaction of your own context. Subagents stay for quick one-shot exploration that returns in one go: an idle subagent loses its 5-minute cache and pays its whole context again at full input price.
+A background session replaces a subagent because it has its own context window and compaction, its own worktree, its own model and effort, and it survives the compaction of your own context. Subagents stay for quick one-shot exploration that returns in one go. The prompt cache is not a reason to choose: `subagentPromptCacheTtl` in `settings.json` gives subagents the same 1-hour cache.
 
 ## Roles
 

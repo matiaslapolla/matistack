@@ -111,6 +111,11 @@ class PromptTuneTests(unittest.TestCase):
         self.assertEqual(prompttune.guidance("some-other-model"), (shared["write"], shared["remove"]))
         self.assertEqual(prompttune.guidance(""), (shared["write"], shared["remove"]))
 
+    def test_family_alias_gets_the_newest_profile(self):
+        self.assertEqual(prompttune.guidance("opus"), prompttune.guidance("claude-opus-5-6"))
+        self.assertEqual(prompttune.guidance("sonnet"), prompttune.guidance("claude-sonnet-5-6"))
+        self.assertNotEqual(prompttune.guidance("claude-opus-5-5"), prompttune.guidance("claude-opus-5-6"))
+
     def test_new_model_reminds_once_at_session_start(self):
         first = prompttune.remember({"session_id": "s1", "model": "claude-fable-5-2"}, self.cache, self.state)
         self.assertIn("/doctor prompt-audit", json.loads(first)["systemMessage"])

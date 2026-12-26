@@ -121,7 +121,7 @@ class WtTests(unittest.TestCase):
         self.assertEqual(self.sb.run(self.repo, "wt", "finish", "feat", "-m", "Merge feat").returncode, 0)
         self.assertTrue(
             self.sb.git(self.repo, "log", "-1", "--format=%B").endswith(
-                "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+                "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
             )
         )
 

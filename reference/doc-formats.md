@@ -1,6 +1,6 @@
 # Doc formats
 
-Each working doc and each grilling round obeys this file. The voice rules of the global `CLAUDE.md` apply in each section.
+Each working doc and each grilling round obeys this file. Write each doc for a reader who did not see the conversation.
 
 ## General rules
 

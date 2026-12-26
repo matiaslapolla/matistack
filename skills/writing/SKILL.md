@@ -1,6 +1,6 @@
 ---
 name: writing
-description: 'Write or rewrite a text in a tone that the user chooses, with sourced rules for each tone: reference, how-to, microcopy, changelog, explanation, plain, corporate, brand, marketing, news, academic. The user can save a tone as the default of a repo, move a tone on an axis ("brand, more formal"), and add a custom tone from samples. Also reports the AI slop patterns of a draft without a rewrite. Use when the user asks for a tone or a register ("make this corporate", "más formal", "tono de marca", "escribilo como docs"), asks to edit or tighten a draft, asks if a text reads as AI, or runs /writing. Not for everyday replies: the global CLAUDE.md covers those.'
+description: 'Write or rewrite a text in a tone that the user chooses, with sourced rules for each tone: reference, how-to, microcopy, changelog, explanation, plain, corporate, brand, marketing, news, academic. The user can save a tone as the default of a repo, move a tone on an axis ("brand, more formal"), and add a custom tone from samples. Also reports the AI slop patterns of a draft without a rewrite. Use when the user asks for a tone or a register ("make this corporate", "more formal", "brand voice", "write it as docs"), asks to edit or tighten a draft, asks if a text reads as AI, or runs /writing. Not for everyday replies: the global CLAUDE.md covers those.'
 argument-hint: "[<tone> | set <tone> | check | new <name>] [text or file]"
 ---
 

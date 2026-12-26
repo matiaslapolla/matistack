@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 OK, FAIL, ERROR = 0, 1, 2
-TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+TRAILER = "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 E2E_CRITERIA = "verification/criteria.json"  # owner-only: the hook asks before each write
 
 

@@ -1,6 +1,6 @@
 ---
 name: shaping
-description: 'Turn a new product or feature idea into a one-page idea brief before any spec, plan or code: restate it, gate it (does it need AI at all), attack it with skeptic, shape it with grilling up the AI levels (code, one typed call, workflow, agent, multi-agent), then write docs/ideas/<slug>.md with status shaped, parked or killed and one next step. Use when the user brings an idea: "I have an idea", "what if the app could", "should this use AI", "should this be an agent", "think this idea through", "shape this", "tengo una idea", "se me ocurrió", "quiero agregar", "estaría bueno que", "darle vueltas a", "¿le meto IA?". Not for decisions inside work that already exists (use grilling), and not for an idea that already has a spec in docs/specs/.'
+description: 'Turn a new product or feature idea into a one-page idea brief before any spec, plan or code: restate it, gate it (does it need AI at all), attack it with skeptic, shape it with grilling up the AI levels (code, one typed call, workflow, agent, multi-agent), then write docs/ideas/<slug>.md with status shaped, parked or killed and one next step. Use when the user brings an idea: "I have an idea", "what if the app could", "should this use AI", "should this be an agent", "think this idea through", "shape this". Not for decisions inside work that already exists (use grilling), and not for an idea that already has a spec in docs/specs/.'
 argument-hint: "[idea text]"
 ---
 
@@ -18,7 +18,7 @@ Read `CONTEXT.md`, `docs/ideas/`, `docs/specs/`, and the code for the objects th
 
 ## 1. Restate
 
-Restate the idea in plain sentences (the voice rules of the global `CLAUDE.md`): who has the problem, what they do today, what changes, where the output appears. Under it, list the **gaps**: each thing the restatement had to assume. Ask the user to accept or correct it. Loop until they accept.
+Restate the idea in plain sentences: who has the problem, what they do today, what changes, where the output appears. Under it, list the **gaps**: each thing the restatement had to assume. Ask the user to accept or correct it. Loop until they accept.
 
 ## 2. Gate
 
@@ -44,7 +44,7 @@ Go up the AI levels from level 0. Each step up is a question, and its answer mus
 
 Collect the eval seed cases from real inputs: the repo's data, fixtures, logs, or examples from the user. Write them in `docs/ideas/<slug>-eval.md`, one table row for each input. If there are fewer than 20, write the count in the brief and add "collect real inputs" to **Open tests**.
 
-When a term settles, call the Skill tool with "domain-modeling" to record it in `CONTEXT.md`.
+When a term settles, record it in `CONTEXT.md` with the entry format in `~/.claude/reference/doc-formats.md`.
 
 ## 5. Write the brief
 

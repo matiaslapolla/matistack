@@ -1,6 +1,6 @@
 ---
 name: skeptic
-description: 'One-shot adversarial verdict on a product or feature idea, from a fresh context so the conversation''s enthusiasm does not anchor it: falsifiable hypothesis, 3 conditions to stop, the cheapest disconfirming test, an AI-necessity veto (lowest AI level that passes), eval-ability, the strongest counter-case, and a verdict of KILL, TEST FIRST or PROCEED. Use when the user says "play devil''s advocate", "poke holes in this", "is this worth building", "kill this idea", "be skeptical", "abogado del diablo", "matá esta idea", "¿vale la pena?", "bajame a tierra", or when shaping reaches its attack step. It sees no conversation history: pass the full idea text, or the path to an idea brief, as the argument.'
+description: 'One-shot adversarial verdict on a product or feature idea, from a fresh context so the conversation''s enthusiasm does not anchor it: falsifiable hypothesis, 3 conditions to stop, the cheapest disconfirming test, an AI-necessity veto (lowest AI level that passes), eval-ability, the strongest counter-case, and a verdict of KILL, TEST FIRST or PROCEED. Use when the user says "play devil''s advocate", "poke holes in this", "is this worth building", "kill this idea", "be skeptical", or when shaping reaches its attack step. It sees no conversation history: pass the full idea text, or the path to an idea brief, as the argument.'
 argument-hint: "<idea text or path to a brief>"
 context: fork
 agent: Plan
@@ -30,7 +30,7 @@ If the rubric above is empty, read [principles.md](references/principles.md) at 
 - Each claim cites its evidence: a repo file, a URL, or "assumption". Do not invent numbers. If a threshold is a guess, label it a guess.
 - Use web search for the counter-case: products that already do this, and attempts that failed.
 - The cheapest test takes 1 day or less. If no test fits in 1 day, say so: that is a finding against the idea.
-- Write plain sentences: one topic in each, the condition first, the agent named. Use the AI level names of [ai-levels.md](references/ai-levels.md) and the term "conditions to stop" from `~/.claude/reference/doc-formats.md`.
+- Write plain, natural sentences. Use the AI level names of [ai-levels.md](references/ai-levels.md) and the term "conditions to stop" from `~/.claude/reference/doc-formats.md`.
 - Do not edit files. You give a verdict, not a plan. Stop after the Verdict section: no implementation plan, no file list.
 
 ## Output

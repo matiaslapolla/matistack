@@ -1,6 +1,6 @@
 ---
 name: writer
-description: 'Turn a vague topic and a wanted output (an article, a summary, a guide, a report) into one finished Markdown file: research the topic, interview the user about scope, audience, depth and angle with what the research found, write with the `writing` skill in the tone that the user chooses, and deliver a `.md` file with its sources. Use when the user asks for a piece about a topic: "write an article about", "summarize what is known about", "make a guide on", "escribime un artículo sobre", "armame una guía de", "haceme un resumen de", /writer. Not for an edit of a text that exists (use `writing`), and not for the docs of the code in a repo.'
+description: 'Turn a vague topic and a wanted output (an article, a summary, a guide, a report) into one finished Markdown file: research the topic, interview the user about scope, audience, depth and angle with what the research found, write with the `writing` skill in the tone that the user chooses, and deliver a `.md` file with its sources. Use when the user asks for a piece about a topic: "write an article about", "summarize what is known about", "make a guide on", /writer. Not for an edit of a text that exists (use `writing`), and not for the docs of the code in a repo.'
 argument-hint: "<topic> [wanted output]"
 ---
 

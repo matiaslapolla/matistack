@@ -1,4 +1,4 @@
-"""Hooks that fit a prompt to the model of the session. See docs/specs/prompt-tune.md."""
+"""Hooks that fit a prompt to the model of the session."""
 
 import json
 import os

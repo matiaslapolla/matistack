@@ -1,6 +1,6 @@
 ---
 name: tutor
-description: 'Study one topic with the predict, trace, rebuild cycle: Claude builds a small piece first and hides it, the learner predicts it, traces it, runs it and rebuilds it, and Claude validates the rebuild. Use when the user wants to study or learn a topic by doing: "quiero estudiar", "quiero aprender", "enseñame", "armame un tema", "validá mi rebuild", /tutor. In the ml-study repo, use its own `ml-tutor` skill.'
+description: 'Study one topic with the predict, trace, rebuild cycle: Claude builds a small piece first and hides it, the learner predicts it, traces it, runs it and rebuilds it, and Claude validates the rebuild. Use when the user wants to study or learn a topic by doing, or asks to validate their rebuild: "I want to learn", "teach me", "validate my rebuild", /tutor. In the ml-study repo, use its own `ml-tutor` skill.'
 argument-hint: "[topic | validate]"
 ---
 
@@ -34,7 +34,7 @@ Your piece stays out of his sight until he has predicted it. Write it to `~/.cac
 4. **Trace.** When `predict.md` has content, copy the piece into `study/<topic-slug>/build/`. He maps each part of his prediction to `file:line`, and lists what is missing. Now you answer questions about the piece, briefly, with `file:line`.
 5. **Run.** He runs the piece with his own inputs and writes what he tried and saw. Help with a command that does not start.
 6. **Rebuild.** Delete `build/` when he says that he is ready. He writes `rebuild/` with editor autocomplete, official docs and web search only. Give no code, no pseudo-code and no approach until he asks for the validation. You can explain a failing command, not the code.
-7. **Validate.** Read his four outputs, run the rebuild, and compare it with your piece. Write `validation.md` in Spanish with these sections: `## Correcto`, `## Errores` (each with `file:line`, why it is wrong, and what happens when it runs), `## Lo que la predicción no vio`, `## Cómo lo corrí`. Say what is wrong and why. The fix is his, so do not write it as code.
+7. **Validate.** Read his four outputs, run the rebuild, and compare it with your piece. Write `validation.md` with these sections: `## Correct`, `## Errors` (each with `file:line`, why it is wrong, and what happens when it runs), `## What the prediction missed`, `## How I ran it`. Say what is wrong and why. The fix is his, so do not write it as code.
 
 No score and no praise: a validation says what is correct, what is wrong and why.
 

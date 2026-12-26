@@ -30,6 +30,25 @@
       "Stop conditions that the task does not need."
     ]
   },
+  "claude-opus-5-6": {
+    "family": "opus",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "write": [
+      "State the goal, the completion condition and the check that proves it at the start.",
+      "Name the actions that need an approval even when the user says to go ahead.",
+      "For research or document work, ask for narrow searches and small tool outputs. Leave this out of coding tasks.",
+      "If a written work must be complete, say that the reader uses it as the full record.",
+      "For visual work, ask for the level of polish that is wanted, and name the specific patterns to avoid.",
+      "If people will do the work, say so when the prompt asks for a time estimate.",
+      "If only a number is wanted, ask the model to work out the calculation with a tool first."
+    ],
+    "remove": [
+      "Style rules that drop grammar for brevity, name a controlled language, or only say \"be concise\".",
+      "Generic requests to double-check the work that name no check.",
+      "Requests to read or search everything, unless the task needs full coverage.",
+      "Vague style bans such as \"avoid a generic AI look\"."
+    ]
+  },
   "claude-opus-5-5": {
     "family": "opus",
     "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5",
@@ -44,6 +63,23 @@
     "remove": [
       "Instructions to think carefully before answering.",
       "Vague style bans such as \"avoid a generic AI look\"."
+    ]
+  },
+  "claude-sonnet-5-6": {
+    "family": "sonnet",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+    "write": [
+      "Say if the result wanted is ideas, a plan, or a finished change.",
+      "Say to choose the most sensible option for an unclear detail and to report the choice, and name the risky steps that need a question first.",
+      "Ask for the smallest change that does the whole task, and for other changes as suggestions.",
+      "Ask for one real check that exercises the change before the model reports it done.",
+      "Ask for a report that names each change, and what failed, was assumed or was not tested.",
+      "For web research, ask for a few searches at a time and for an answer when each part has a good source."
+    ],
+    "remove": [
+      "Formatting bans such as \"no markdown\", unless the output must be plain text. This model follows them very closely.",
+      "Instructions to hold all findings for the final response.",
+      "Time limits on research that the task does not need. They can make the model stop early."
     ]
   },
   "claude-sonnet-5-5": {
