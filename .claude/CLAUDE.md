@@ -2,6 +2,8 @@
 
 The root `CLAUDE.md` and `settings.json` are the global ones: `~/.claude` links to them. Put facts about this repo here and in `.claude/settings.json`.
 
+The checkout can be at any path. `./install.sh` links it into `~/.claude` and `~/.local/bin`: run it after a clone and after moving the checkout. A hook reaches the scripts through `~/.claude/matistack`, never through the path of the checkout.
+
 Run from the repo root, cheapest first:
 
 | Check | Command | Time |
