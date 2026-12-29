@@ -2,3 +2,5 @@
 __pycache__/
 # The Claude app writes its own skills here on each sync, so git does not track them
 skills/synced/
+# Omarchy writes this file on each theme change, so it belongs to one PC
+themes/omarchy.json
